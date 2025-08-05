@@ -1,5 +1,5 @@
 import express from "express";
-import multer from "multer";
+// import multer from "multer";
 import {
   createCourse,
   // deleteCourse,
@@ -11,7 +11,7 @@ import {
 // import { requireAuth } from "@clerk/express";
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() });
+// const upload = multer({ storage: multer.memoryStorage() });
 
 router.get("/", listCourses);
 // router.post("/", requireAuth(), createCourse);

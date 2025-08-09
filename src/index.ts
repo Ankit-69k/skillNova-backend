@@ -5,7 +5,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import * as dynamoose from "dynamoose";
-// import serverless from "serverless-http";
+import serverless from "serverless-http";
 import seed from "./seed/seedDynamodb";
 import { clerkMiddleware, createClerkClient, requireAuth } from "@clerk/express";
 /* ROUTE IMPORTS */
@@ -54,7 +54,7 @@ if (!isProduction) {
 }
 
 // aws production environment
-// const serverlessApp = serverless(app);
+const serverlessApp = serverless(app);
 export const handler = async (event: any, context: any) => {
   if (event.action === "seed") {
     await seed();
@@ -63,6 +63,6 @@ export const handler = async (event: any, context: any) => {
       body: JSON.stringify({ message: "Data seeded successfully" }),
     };
   } else {
-    // return serverlessApp(event, context);
+    return serverlessApp(event, context);
   }
 };
